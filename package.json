@@ -1,6 +1,6 @@
 {
   "engines": {
-    "node": "25.15.0"
+    "node": "22.x"
   },
   "name": "project",
   "version": "1.0.0",
