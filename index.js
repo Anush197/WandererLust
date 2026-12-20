@@ -3,7 +3,7 @@ if(process.env.NODE_ENV!='production')
 
 const express=require('express');
 const app=express();
-const port=8080;
+const port=process.env.PORT || 8080;
 
 const ejsMate=require('ejs-mate');
 const mongoose = require('mongoose');
