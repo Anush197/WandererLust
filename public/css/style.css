@@ -1,0 +1,407 @@
+/* ==========================================================================
+   WanderLust - style.css
+   CSS only. Every selector below targets classes/ids that already exist
+   in your EJS files, so no markup changes are needed.
+   ========================================================================== */
+
+
+/* design tokens (change colours / radius / shadows in one place) */
+:root {
+    --brand: #fe424d;
+    --text: #222222;
+    --text-muted: #6a6a6a;
+    --surface: #ffffff;
+    --footer-bg: #ebebeb;
+    --border: #ebebeb;
+    --radius: 1rem;
+    --radius-sm: 0.5rem;
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
+    --shadow-md: 0 12px 24px rgba(0, 0, 0, 0.12);
+    --ease: cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+
+/* base / page layout */
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--surface);
+    color: var(--text);
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-optical-sizing: auto;
+    font-style: normal;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+/* container grows so the footer always sits at the bottom */
+.container {
+    flex: 1 0 auto;
+    width: 100%;
+    padding-bottom: 3rem;
+}
+
+img {
+    max-width: 100%;
+}
+
+h1, h2, h3, h4, h5 {
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}
+
+hr {
+    opacity: 0.15;
+}
+
+::selection {
+    background: var(--brand);
+    color: #ffffff;
+}
+
+:focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+}
+
+
+/* navbar */
+.nav {
+    background-color: var(--surface);
+}
+
+.navbar {
+    height: 5rem;
+    background-color: var(--surface);
+    box-shadow: 0 1px 0 var(--border), 0 4px 12px rgba(0, 0, 0, 0.04);
+}
+
+.fa-compass {
+    color: var(--brand);
+    font-size: 2rem;
+    transition: transform 0.4s var(--ease);
+}
+
+.navbar-brand:hover .fa-compass {
+    transform: rotate(45deg);
+}
+
+.nav-link {
+    color: var(--text) !important;
+    transition: color 0.2s ease;
+}
+
+.nav-link:hover {
+    color: var(--brand) !important;
+}
+
+
+/* footer */
+.f-info {
+    text-align: center;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-content: space-evenly; /* was align-items: space-evenly (invalid value) */
+    gap: 0.35rem 1.25rem;
+    min-height: 8rem;            /* was fixed height, which overflowed on small screens */
+    padding: 1.25rem 1rem;
+    background-color: var(--footer-bg);
+}
+
+.f-info-links,
+.f-info-socials,
+.f-info-brand {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.f-info-socials {
+    width: 100%;
+    font-size: 1.5rem;
+    gap: 1rem;
+}
+
+.f-info-socials i {
+    cursor: pointer;
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.f-info-socials i:hover {
+    color: var(--brand) !important; /* icons have inline colour in the HTML */
+    transform: translateY(-2px);
+}
+
+.f-info-brand {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+.f-info-links {
+    width: 100%;
+    gap: 1.5rem;
+    font-size: 0.9rem;
+}
+
+.f-info-links a {
+    text-decoration: none;
+    color: var(--text);
+    transition: color 0.2s ease;
+}
+
+/* fixed: the old selector ".f-info-links a :hover" had a stray space and never matched the link */
+.f-info-links a:hover {
+    text-decoration: underline;
+    color: var(--brand);
+}
+
+
+/* cards (shared) */
+.card {
+    border: none !important;
+    margin-bottom: 2rem;
+    border-radius: var(--radius) !important;
+    background-color: var(--surface);
+    transition: transform 0.25s var(--ease), box-shadow 0.25s ease;
+}
+
+.card-img-top {
+    border-radius: var(--radius) !important;
+    width: 100% !important;
+    height: 20rem;
+    object-fit: cover !important;
+    border-bottom: none !important;
+}
+
+.card-body {
+    padding: 0.5rem 0.25rem !important;
+}
+
+.card-text {
+    font-weight: 400;
+}
+
+.card-img-overlay {
+    opacity: 0;
+    height: 20rem;
+    border-radius: var(--radius);
+    transition: opacity 0.25s ease;
+}
+
+
+/* listing index page (.idxc = each listing card) */
+
+/* responsive grid: as many columns as fit, replaces the fixed 20rem inline width */
+.row[class*="row-cols-"] {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+    gap: 2rem 1.5rem;
+    margin-inline: 0;
+}
+
+.row[class*="row-cols-"] > * {
+    width: 100% !important; /* beats the inline width:20rem on the link */
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+.row[class*="row-cols-"] > a {
+    display: block;
+}
+
+.idxc {
+    position: relative;
+    width: 100% !important; /* beats the inline width:20rem on the card */
+    margin-bottom: 0;
+    background-color: transparent !important;
+}
+
+.idxc:hover {
+    transform: translateY(-4px);
+}
+
+.idxc .card-body {
+    padding: 0 !important;
+}
+
+.idxc .card-img-top {
+    height: auto !important; /* beats the inline height:20rem */
+    aspect-ratio: 20 / 19;
+    transition: box-shadow 0.25s ease;
+}
+
+.idxc:hover .card-img-top {
+    box-shadow: var(--shadow-md);
+}
+
+/* soft dark tint over the image on hover */
+.idxc .card-img-overlay {
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: auto;
+    height: auto;
+    aspect-ratio: 20 / 19;
+    padding: 0;
+    background-color: rgba(0, 0, 0, 0.06);
+    pointer-events: none;
+}
+
+.idxc:hover .card-img-overlay {
+    opacity: 1;
+}
+
+.idxc .card-text {
+    margin: 0;
+    padding: 0.75rem 0.25rem 0;
+    line-height: 1.5;
+    color: var(--text-muted);
+}
+
+.idxc .card-text b {
+    display: block;
+    color: var(--text);
+    font-weight: 600;
+}
+
+.idxc .card-text br {
+    display: none;
+}
+
+
+/* listing show page */
+.show-img {
+    height: 30vh;
+    min-height: 12rem;
+}
+
+section.card {
+    box-shadow: var(--shadow-sm);
+}
+
+/* review cards (the only cards that carry a col-* class) */
+.card[class*="col-"] {
+    border: 1px solid var(--border) !important;
+    box-shadow: var(--shadow-sm);
+}
+
+.card[class*="col-"]:hover {
+    box-shadow: var(--shadow-md);
+}
+
+.card[class*="col-"] .card-title {
+    font-size: 1.1rem;
+    margin-bottom: 0;
+}
+
+#map {
+    margin: 10px 0;
+    height: 400px;
+    width: 100%;            /* was 60vh, which tied the width to screen height */
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+}
+
+
+/* buttons */
+.btn {
+    border-radius: 2rem;
+    font-weight: 600;
+    transition: transform 0.15s ease, background-color 0.2s ease, color 0.2s ease,
+                border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+}
+
+.btn:active {
+    transform: none;
+}
+
+.add-btn {
+    /* background-color: #fe424d !important; */
+    border: none !important;
+    padding: 0.6rem 1.5rem;
+}
+
+.add-btn:hover {
+    background-color: var(--brand) !important;
+    color: #ffffff;
+}
+
+/* delete buttons: they sit in forms that post with ?_method=DELETE */
+form[action*="_method=DELETE"] .btn:hover {
+    color: var(--brand);
+    border-color: var(--brand);
+}
+
+
+/* forms (new / edit / login / signup / review) */
+.form-label {
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.form-control {
+    border-radius: var(--radius-sm);
+    padding: 0.65rem 0.9rem;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-control:focus {
+    border-color: var(--brand);
+    box-shadow: 0 0 0 0.2rem rgba(254, 66, 77, 0.18);
+}
+
+textarea.form-control {
+    min-height: 8rem;
+    resize: vertical;
+}
+
+.invalid-feedback {
+    font-size: 0.85rem;
+}
+
+
+/* flash messages */
+.alert {
+    border: none;
+    border-radius: var(--radius-sm);
+    margin-top: 1rem;
+    box-shadow: var(--shadow-sm);
+}
+
+
+/* small screens */
+@media (max-width: 767.98px) {
+    .navbar {
+        height: 4rem;
+    }
+
+    .card-img-top {
+        height: 16rem;
+    }
+
+    #map {
+        height: 300px;
+    }
+}
+
+
+/* respect "reduce motion" setting */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        transition: none !important;
+        animation: none !important;
+        scroll-behavior: auto !important;
+    }
+}

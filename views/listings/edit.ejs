@@ -1,0 +1,61 @@
+<% layout('/layouts/boilerplate') %>
+
+    <body>
+        <div class="row">
+            <div class="col-8 offset-2">
+                <br>
+                <br>
+                <h3>Edit LISTING</h3>
+                <p>Welcome to edit your Listing</p>
+                <br>
+                <form method="post" action="/listing/<%=pListing._id%>?_method=PUT" novalidate data-bs-validate>
+                    <div class="mb-3">
+                        <label for="title" class="form-label">Title</label>
+                        <input name="Listing[title]" value="<%=pListing.title %>" placeholder="Enter name"
+                            class="form-control" required>
+                            <div id="title" class="invalid-feedback">Full Title required</div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="description" class="form-label">Description</label>
+                        <textarea name="Listing[description]" placeholder="Enter Description"
+                            class="form-control" required><%=pListing.description %></textarea>
+                            <div id="description" class="invalid-feedback">Full Description required</div>
+
+                    </div>
+                    <div class="mb-3">
+                        <label for="image" class="form-label">Image Link</label>
+                        <input name="Listing[image][url]" class="form-control" value="<%=pListing.image.url %>"
+                            placeholder="Enter url" required>
+                            <div id="image" class="invalid-feedback">Full Image required</div>
+
+                    </div>
+                    <div class="mb-3">
+                        <label for="price" class="form-label">Price</label>
+                        <input name="Listing[price]" class="form-control" value="<%=pListing.price %>"
+                            placeholder="Enter price" required>
+                            <div id="price" class="invalid-feedback">Full Price required</div>
+
+                    </div>
+                    <div class="mb-3">
+                        <label for="location" class="form-label">Location</label>
+                        <input name="Listing[location]" class="form-control" value="<%=pListing.location %>"
+                            placeholder="Enter location" required>
+                            <div id="location" class="invalid-feedback">Full Location required</div>
+
+                    </div>
+                    <div class="mb-3">
+                        <label for="country" class="form-label">Country</label>
+                        <input name="Listing[country]" class="form-control" value="<%=pListing.country %>"
+                            placeholder="Enter country" required>
+                            <div id="country" class="invalid-feedback">Full Country required</div>
+
+                    </div>
+                    <div class="mb-3">
+                        <button class="btn btn-dark add-btn">Submit ...</button>
+                    </div>
+                    <br>
+                </form>
+                <br>
+            </div>
+        </div>
+    </body>

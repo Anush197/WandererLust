@@ -1,0 +1,140 @@
+<%layout('/layouts/boilerplate')%>
+<script>
+      const coordinates = <%- JSON.stringify(plisting.geometry.coordinates) %>;
+</script>
+
+  <div class="row mt-3">
+    <div class="col-8 offset-2 mt-3">
+
+
+
+      <h3>
+        <%=plisting.title %>
+      </h3>
+      <div>
+        <section class="card mt-5" style="max-width: 320px">
+          <img src="<%=plisting.image.url%>" class="card-img-top show-img" alt="listing_image">
+          <div class="card-body">
+
+          </div>
+        </section>
+      </div>
+
+      <ul>
+        <li>
+          <%=plisting.description %>
+        </li>
+        <li>&#8377; <%=plisting.price.toLocaleString("en-IN") %></li>
+        <li>
+          <%=plisting.location %>
+        </li>
+        <li>
+          <%=plisting.country %>
+        </li>
+      </ul>
+
+      <a href="/listing/<%=plisting._id %>/edit" class="btn">Edit this Listing</a>
+      <br>
+      <hr>
+      <form method="post" action="/listing/<%=plisting._id%>?_method=DELETE">
+        <button class="mb-5 btn">Delete it</button>
+      </form>
+
+
+
+    </div>
+
+    <div class="col-8 offset-2 mt-6">
+      <h4 class="mb-6">Leave a Review</h4>
+      <form action="/listing/<%=plisting._id%>/reviews" method="post" novalidate data-bs-validate class="mb-6">
+        <!-- <div class="mb-2">
+          <label for="rating" class="form-label">Rating</label>
+          <input class="form-range" type="range" min="1" max="5" id="rating" name="review[rating]">
+        </div> -->
+
+        <div class="mb-3 mt-3">
+          <label for="rating" class="form-label">Rating</label>
+          <fieldset class="starability-slot">
+            <input type="radio" id="no-rate" class="input-no-rate" name="review[rating]" value="1" checked
+              aria-label="No rating." />
+            <input type="radio" id="first-rate1" name="review[rating]" value="1" />
+            <label for="first-rate1" title="Terrible">1 star</label>
+            <input type="radio" id="first-rate2" name="review[rating]" value="2" />
+            <label for="first-rate2" title="Not good">2 stars</label>
+            <input type="radio" id="first-rate3" name="review[rating]" value="3" />
+            <label for="first-rate3" title="Average">3 stars</label>
+            <input type="radio" id="first-rate4" name="review[rating]" value="4" />
+            <label for="first-rate4" title="Very good">4 stars</label>
+            <input type="radio" id="first-rate5" name="review[rating]" value="5" />
+            <label for="first-rate5" title="Amazing">5 stars</label>
+          </fieldset>
+        </div>
+
+        <div class="mb-2">
+          <label for="comment" class="form-label">Comments</label>
+          <textarea class="form-control" name="review[comment]" id="comment" required></textarea>
+          <div id="comment" class="invalid-feedback">Comment required</div>
+        </div>
+        <button class="mt-3 btn mb-3 ">Submit</button>
+      </form>
+
+
+      <hr>
+
+
+
+      <%if(plisting.reviews.length>0){%>
+        <h4>All Reviews</h4>
+        <div class="row">
+          <% for(let review of plisting.reviews) {%>
+            <div class="card col-6 mt-3 mb-3 ">
+              <div class="card-body">
+                <h4 class="card-title p-3">
+                  <%=review.author.username%>
+                </h4>
+                <div class="card-text p-3">
+                  <%= review.comment %>
+                </div>
+                <!-- <div class="card-text ps-3 pb-3 ">
+                <%= review.rating %> stars
+              </div> -->
+                <div class="card-text ps-3 pb-3 ">
+                  <p class="starability-result" data-rating="<%= review.rating %>">
+                  </p>
+                </div>
+              </div>
+
+              <form method="post" action="/listing/<%=plisting._id%>/reviews/<%=review._id%>?_method=DELETE">
+                <button class="btn btn-sm mb-3 ms-3">Delete</button>
+              </form>
+
+            </div>
+            <%}%>
+            <hr>
+        </div>
+        <%} %>
+
+
+
+    </div>
+
+    <div class="col-8 offset-2 mt-3">
+      <h3>Where you'll be</h3>
+      <div id="map"></div>
+     
+    </div>
+  </div>
+
+
+   <script>
+    const map = new mapboxgl.Map({
+       accessToken: '<%= mapPublicToken %>',
+        container: 'map', // container ID
+        center: coordinates, // starting position [lng, lat]. Note that lat must be set between -90 and 90
+        zoom: 9 // starting zoom
+    });
+
+   const marker = new mapboxgl.Marker()
+    .setLngLat(coordinates)
+    .addTo(map);
+</script>

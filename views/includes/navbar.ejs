@@ -1,0 +1,35 @@
+<nav class="navbar sm:navbar-expand bg-1 fg-2 border-bottom sticky-top">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="/"><i class="fa-regular fa-compass" style="color: rgb(254, 66, 77);"></i></a>
+    <button class="btn-icon navbar-toggler" type="button" data-bs-toggle="drawer" data-bs-target="#navbarNavAltMarkup"
+      aria-controls="navbarNavAltMarkup" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon" aria-hidden="true"></span>
+    </button>
+
+    <dialog class="drawer drawer-end" id="navbarNavAltMarkup" aria-labelledby="navbarNavAltMarkupLabel">
+      <div class="drawer-header">
+        <h5 class="drawer-title" id="navbarNavAltMarkupLabel">Menu</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close"></button>
+      </div>
+      <div class="drawer-body">
+        <div class="nav nav-pills navbar-nav">
+          <a class="nav-link " href="/">Home</a>
+          <a class="nav-link" href="/listing">Listing</a>
+          <a class="nav-link" href="/listing/new">Add new Listing</a>
+        </div>
+
+        <div class="navbar-nav ms-auto">
+          <% if (!currUser) { %>
+            <!-- Show when NOT authenticated -->
+            <a class="nav-link" href="/user/signup"><b>Sign up</b></a>
+            <a class="nav-link" href="/user/login"><b>Log in</b></a>
+            <% } else { %>
+              <!-- Show when authenticated -->
+              <span class="nav-link"><b><%= currUser.username %></b></span>
+              <a class="nav-link" href="/user/logout"><b>Log out</b></a>
+              <% } %>
+        </div>
+      </div>
+    </dialog>
+  </div>
+</nav>

@@ -1,0 +1,59 @@
+<% layout('/layouts/boilerplate') %>
+
+    <body>
+
+        <div class="row">
+            <div class="col-6 offset-2">
+                <br>
+                <h3>Create a new Listing</h3>
+                <br>
+                <form method="post" action="/listing" novalidate data-bs-validate >
+                    <div class="mb-3">
+                        <label for="title" class="form-label">Title</label>
+                        <input id="title" name="Listing[title]" placeholder="Enter Title" type="text"
+                            class="form-control" required>
+                            <div id="title" class="invalid-feedback">Full Title required</div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="description" class="form-label">Description</label>
+                        <textarea id="description" name="Listing[description]" class="form-control" required></textarea>
+                        <div id="description" class="invalid-feedback">Full Description required</div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="image" class="form-label">Image Link [optional]</label>
+                        <input id="image" name="Listing[image][url]" placeholder="Enter link" type="text"
+                            class="form-control">
+                    </div>
+
+                    <div class="row">
+                        <div class="mb-3 col-4">
+                            <label for="price" class="form-label">Price</label>
+                            <input id="price" name="Listing[price]" placeholder="Enter price" type="number"
+                                class="form-control" required>
+                                <div id="price" class="invalid-feedback">Full Price required</div>
+                        </div>
+
+
+                        <div class="mb-3 col-8">
+                            <label for="country" class="form-label">Country</label>
+                            <input id="country" name="Listing[country]" placeholder="Enter country" type="text"
+                                class="form-control" required>
+                                <div id="country" class="invalid-feedback">Full Country required</div>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="location" class="form-label">Location</label>
+                        <input id="location" name="Listing[location]" placeholder="Enter location" type="text"
+                            class="form-control" required>
+                            <div id="location" class="invalid-feedback">Full Location required</div>
+                    </div>
+<br>
+                    <button class="btn btn-dark add-btn">Submit</button>
+                    <br>
+                </form>
+                <br>
+            </div>
+        </div>
+    </body>
